@@ -1,0 +1,71 @@
+<!-- journal.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal | Aethera®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0A0A] text-white">
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-10 mix-blend-difference">
+        <a href="index.html" class="text-2xl serif text-white">Aethera®</a>
+        <div class="flex items-center space-x-8">
+            <button onclick="toggleMenu()" class="md:hidden text-[10px] uppercase tracking-[0.3em] opacity-80 text-white">Menu</button>
+            <a href="booking.html" class="liquid-glass scale-90 md:scale-100">Subscribe</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0A0A0A] hidden flex-col items-center justify-center space-y-8 p-12">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100 text-white">×</button>
+        <div class="flex flex-col items-center space-y-8 text-2xl serif text-white">
+            <a href="index.html" onclick="toggleMenu()">Home</a>
+            <a href="journeys.html" onclick="toggleMenu()">Journeys</a>
+            <a href="the-train.html" onclick="toggleMenu()">The Train</a>
+            <a href="experiences.html" onclick="toggleMenu()">Experiences</a>
+            <a href="journal.html" onclick="toggleMenu()">Journal</a>
+            <a href="about.html" onclick="toggleMenu()">About</a>
+            <a href="booking.html" onclick="toggleMenu()" class="liquid-glass mt-8 border-white/20">Booking</a>
+        </div>
+    </div>
+    <main class="max-w-7xl mx-auto px-12 py-40 md:py-60">
+        <h1 class="text-6xl md:text-9xl serif mb-20 md:mb-32">The Journal</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+            <article class="space-y-8 group cursor-pointer">
+                <div class="card-4k">
+                    <img src="assets/journal_andes.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                </div>
+                <span class="text-[9px] uppercase tracking-widest opacity-40">March 2026</span>
+                <h2 class="text-4xl serif">The Silence of the Andes</h2>
+                <p class="text-sm opacity-50 leading-relaxed">Exploring the high plateaus where the air is pure gold.</p>
+            </article>
+            <article class="space-y-8 group cursor-pointer md:translate-y-20">
+                <div class="card-4k">
+                    <img src="assets/journal_engineering.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                </div>
+                <span class="text-[9px] uppercase tracking-widest opacity-40">February 2026</span>
+                <h2 class="text-4xl serif">Engineering for Stillness</h2>
+                <p class="text-sm opacity-50 leading-relaxed">How watchmaking principles redefined modern rail luxury.</p>
+            </article>
+            <article class="space-y-8 group cursor-pointer">
+                <div class="card-4k">
+                    <img src="assets/journal_blueprint.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                </div>
+                <span class="text-[9px] uppercase tracking-widest opacity-40">January 2026</span>
+                <h2 class="text-4xl serif">The 1924 Blueprint</h2>
+                <p class="text-sm opacity-50 leading-relaxed">A century of heritage, reimagined for the celestial traveler.</p>
+            </article>
+        </div>
+    </main>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            document.body.style.overflow = isHidden ? 'hidden' : 'auto';
+        }
+    </script>
+</body>
+</html>

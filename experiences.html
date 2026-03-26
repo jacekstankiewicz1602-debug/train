@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiences | Aethera®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0A0A] text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-10 mix-blend-difference">
+        <a href="index.html" class="text-2xl serif text-white">Aethera®</a>
+        <div class="flex items-center space-x-8">
+            <button onclick="toggleMenu()" class="md:hidden text-[10px] uppercase tracking-[0.3em] opacity-80 text-white">Menu</button>
+            <a href="booking.html" class="liquid-glass scale-90 md:scale-100">Inquire</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0A0A0A] hidden flex-col items-center justify-center space-y-8 p-12">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100 text-white">×</button>
+        <div class="flex flex-col items-center space-y-8 text-2xl serif text-white">
+            <a href="index.html" onclick="toggleMenu()">Home</a>
+            <a href="journeys.html" onclick="toggleMenu()">Journeys</a>
+            <a href="the-train.html" onclick="toggleMenu()">The Train</a>
+            <a href="experiences.html" onclick="toggleMenu()">Experiences</a>
+            <a href="journal.html" onclick="toggleMenu()">Journal</a>
+            <a href="about.html" onclick="toggleMenu()">About</a>
+            <a href="booking.html" onclick="toggleMenu()" class="liquid-glass mt-8 border-white/20">Booking</a>
+        </div>
+    </div>
+
+    <header class="h-[80vh] flex flex-col items-center justify-center text-center">
+        <h1 class="text-8xl md:text-[10rem] serif mb-8">Curations</h1>
+        <p class="text-[10px] uppercase tracking-[1em] opacity-40">Beyond the horizon of the ordinary</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-8 py-20 space-y-32 md:space-y-80">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-32 items-center">
+            <img src="assets/dining_lux.png" class="rounded-3xl shadow-4xl" alt="Dining 4K">
+            <div class="space-y-12">
+                <h2 class="text-5xl md:text-7xl serif">Gastronomy of the Vertical</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed">
+                    Our Michelin-starred chefs use ingredients sourced exclusively from the valleys we cross. Experience a menu that evolves as we descend from the glaciers to the alpine meadows.
+                </p>
+                <button class="liquid-glass">View Sample Menu</button>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-32 items-center">
+            <div class="space-y-12 order-2 md:order-1">
+                <h2 class="text-7xl serif">The Observatory Spa</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed">
+                    A sanctuary of heat and glass. Our open-air panoramic sauna allows you to feel the crisp mountain breeze while enveloped in warmth, with the absolute silence of the peaks as your soundtrack.
+                </p>
+                <button class="liquid-glass">The Treatment Suite</button>
+            </div>
+            <img src="assets/celestial_suite.png" class="rounded-3xl shadow-4xl order-1 md:order-2" alt="Spa 4K">
+        </section>
+    </main>
+
+    <footer class="py-40 text-center opacity-10 text-[8px] uppercase tracking-[2em]">Aethera® Curiosity</footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            document.body.style.overflow = isHidden ? 'hidden' : 'auto';
+        }
+    </script>
+</body>
+</html>

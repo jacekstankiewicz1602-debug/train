@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve | Aethera®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0A0A] text-white overflow-x-hidden">
+
+    <div class="fixed inset-0 z-0">
+        <img src="assets/train_sunset.png" class="w-full h-full object-cover opacity-30" alt="Train Sunset 4K">
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-10 mix-blend-difference">
+        <a href="index.html" class="text-2xl serif text-white">Aethera®</a>
+        <div class="flex items-center space-x-8">
+            <button onclick="toggleMenu()" class="md:hidden text-[10px] uppercase tracking-[0.3em] opacity-80 text-white">Menu</button>
+            <a href="booking.html" class="liquid-glass scale-90 md:scale-100">Reserve</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0A0A0A] hidden flex-col items-center justify-center space-y-8 p-12">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100 text-white">×</button>
+        <div class="flex flex-col items-center space-y-8 text-2xl serif text-white">
+            <a href="index.html" onclick="toggleMenu()">Home</a>
+            <a href="journeys.html" onclick="toggleMenu()">Journeys</a>
+            <a href="the-train.html" onclick="toggleMenu()">The Train</a>
+            <a href="experiences.html" onclick="toggleMenu()">Experiences</a>
+            <a href="journal.html" onclick="toggleMenu()">Journal</a>
+            <a href="about.html" onclick="toggleMenu()">About</a>
+            <a href="booking.html" onclick="toggleMenu()" class="liquid-glass mt-8 border-white/20">Booking</a>
+        </div>
+    </div>
+
+    <main class="relative z-10 pt-40 pb-20 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="mb-20 md:mb-32 text-center px-4">
+            <h1 class="text-5xl md:text-8xl serif mb-6">Reserve Your Private Journey</h1>
+            <p class="text-[9px] md:text-[10px] uppercase tracking-[1em] opacity-40">The geography of exclusivity</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-20">
+            <!-- Form -->
+            <div class="lg:col-span-2 space-y-16">
+                <!-- Tier Selection -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl cursor-pointer hover:border-white/30 transition-all hover:-translate-y-2 order-2 md:order-1" onclick="selectTier('Voyager', 12500)">
+                        <h3 class="serif text-2xl mb-2">Voyager</h3>
+                        <p class="text-[9px] opacity-40 uppercase tracking-widest mb-8">Shared Suite</p>
+                        <p class="text-4xl serif mb-8">$12,500 <span class="text-xs opacity-20">/pp</span></p>
+                        <ul class="text-[8px] uppercase tracking-widest space-y-4 opacity-70">
+                            <li>Celestial Access</li>
+                            <li>6-Course Dining</li>
+                            <li>Arrival Lounge</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 border border-white/40 p-10 rounded-3xl cursor-pointer shadow-2xl order-1 lg:scale-105" onclick="selectTier('Celestial', 24900)">
+                        <span class="text-[8px] bg-white text-black px-4 py-1 rounded-full uppercase font-bold tracking-widest mb-6 inline-block">Recommended</span>
+                        <h3 class="serif text-3xl mb-2">Celestial</h3>
+                        <p class="text-[9px] opacity-40 uppercase tracking-widest mb-8">Master Suite</p>
+                        <p class="text-4xl serif mb-8">$24,900 <span class="text-xs opacity-20">/pp</span></p>
+                        <ul class="text-[8px] uppercase tracking-widest space-y-4 opacity-80">
+                            <li>Star-roof Terrace</li>
+                            <li>Private Butler</li>
+                            <li>Caviary Access</li>
+                            <li>Priority Routes</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl cursor-pointer hover:border-white/30 transition-all hover:-translate-y-2 order-3" onclick="selectTier('Aether', 48000)">
+                        <h3 class="serif text-2xl mb-2">Aether</h3>
+                        <p class="text-[9px] opacity-40 uppercase tracking-widest mb-8">Full Car</p>
+                        <p class="text-4xl serif mb-8">$48,000 <span class="text-xs opacity-20">/pp</span></p>
+                        <ul class="text-[8px] uppercase tracking-widest space-y-4 opacity-70">
+                            <li>2 Private Cars</li>
+                            <li>6 Guest Max</li>
+                            <li>Private Chef</li>
+                            <li>Heli-Transfer</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Fields -->
+                <div class="space-y-12">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <label class="text-[9px] uppercase tracking-[0.5em] opacity-40 block">Select Route</label>
+                            <select id="routeSelect" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl outline-none text-sm font-light">
+                                <option>Celestial Alps (7 Days)</option>
+                                <option>Andean Ghost (10 Days)</option>
+                                <option>The White Spine (14 Days)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-[9px] uppercase tracking-[0.5em] opacity-40 block">Departure Window</label>
+                            <input type="month" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl outline-none text-sm font-light">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <input type="text" placeholder="Full Name" class="bg-white/5 border border-white/10 p-6 rounded-2xl outline-none text-sm w-full">
+                        <input type="email" placeholder="Email Address" class="bg-white/5 border border-white/10 p-6 rounded-2xl outline-none text-sm w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="lg:sticky lg:top-40 h-fit bg-white/5 backdrop-blur-3xl border border-white/10 p-12 rounded-[40px] space-y-8">
+                <h2 class="text-4xl serif">Reservation</h2>
+                <div class="space-y-6 text-sm font-light">
+                    <div class="flex justify-between border-b border-white/5 pb-6">
+                        <span class="opacity-40 uppercase text-[9px]">Journey</span>
+                        <span id="sum-route">Celestial Alps</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-6">
+                        <span class="opacity-40 uppercase text-[9px]">Suite</span>
+                        <span id="sum-tier">Celestial</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-6">
+                        <span class="opacity-40 uppercase text-[9px]">Price per Guest</span>
+                        <span id="sum-price">$24,900</span>
+                    </div>
+                </div>
+                <div class="pt-8">
+                    <button class="liquid-glass w-full py-6 text-[10px] tracking-[0.5em]">Confirm Reservation</button>
+                    <p class="text-center text-[8px] opacity-20 mt-8 uppercase tracking-widest">A deposit of 20% is required to secure your window.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            document.body.style.overflow = isHidden ? 'hidden' : 'auto';
+        }
+
+        function selectTier(name, price) {
+            document.getElementById('sum-tier').innerText = name;
+            document.getElementById('sum-price').innerText = `$${price.toLocaleString()}`;
+        }
+        document.getElementById('routeSelect').addEventListener('change', (e) => {
+            document.getElementById('sum-route').innerText = e.target.value.split('(')[0];
+        });
+    </script>
+</body>
+</html>

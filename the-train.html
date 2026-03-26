@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Train | Aethera®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0A0A] text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-10">
+        <a href="index.html" class="text-2xl serif">Aethera®</a>
+        <div class="flex items-center space-x-8">
+            <button onclick="toggleMenu()" class="md:hidden text-[10px] uppercase tracking-[0.3em] opacity-80">Menu</button>
+            <a href="booking.html" class="liquid-glass scale-90 md:scale-100">Inquire Suite</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0A0A0A] hidden flex-col items-center justify-center space-y-8 p-12">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100">×</button>
+        <div class="flex flex-col items-center space-y-8 text-2xl serif text-white">
+            <a href="index.html" onclick="toggleMenu()">Home</a>
+            <a href="journeys.html" onclick="toggleMenu()">Journeys</a>
+            <a href="the-train.html" onclick="toggleMenu()">The Train</a>
+            <a href="experiences.html" onclick="toggleMenu()">Experiences</a>
+            <a href="journal.html" onclick="toggleMenu()">Journal</a>
+            <a href="about.html" onclick="toggleMenu()">About</a>
+            <a href="booking.html" onclick="toggleMenu()" class="liquid-glass mt-8 border-white/20">Booking</a>
+        </div>
+    </div>
+
+    <header class="py-60 text-center px-8">
+        <span class="text-[10px] uppercase tracking-[1.5em] opacity-40 mb-8 block">The Masterpiece</span>
+        <h1 class="text-8xl md:text-[10rem] serif tracking-tighter leading-none mb-12">The Vessel</h1>
+        <p class="max-w-xl mx-auto opacity-50 text-xl font-light leading-relaxed">
+            A precision instrument of travel, designed by watchmakers and architects to become one with the mountains.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-12 space-y-20 md:space-y-40">
+        <!-- Grid of Cabins -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+            <!-- Celestial Suite -->
+            <div class="group relative overflow-hidden rounded-[32px] aspect-[4/5] cursor-pointer" onclick="openCabin('celestial')">
+                <img src="assets/celestial_suite.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" alt="Celestial Suite 4K">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent p-12 flex flex-col justify-end">
+                    <h2 class="text-6xl serif mb-4">Celestial Suite</h2>
+                    <p class="opacity-50 text-sm tracking-widest uppercase mb-8">The Master Sanctuary</p>
+                    <button class="liquid-glass w-fit">Discover Suite</button>
+                </div>
+            </div>
+            <!-- Obsidian Cabin -->
+            <div class="group relative overflow-hidden rounded-[32px] aspect-[4/5] cursor-pointer" onclick="openCabin('obsidian')">
+                <img src="assets/obsidian_cabin.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" alt="Obsidian Cabin 4K">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent p-12 flex flex-col justify-end">
+                    <h2 class="text-6xl serif mb-4">Obsidian Cabin</h2>
+                    <p class="opacity-50 text-sm tracking-widest uppercase mb-8">Minimalist Solitude</p>
+                    <button class="liquid-glass w-fit">Discover Cabin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Lounge Car Section -->
+        <section class="py-20 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32 items-center">
+            <div class="space-y-12">
+                <span class="text-[10px] uppercase tracking-widest opacity-40">The Observatory</span>
+                <h2 class="text-7xl serif">The Emerald Lounge</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed">
+                    A space designed for contemplation. Surrounded by curved panoramic glass, the lounge features emerald velvet seating and mahogany details, providing a front-row seat to the unfolding mountain drama.
+                </p>
+                <div class="flex space-x-12 pt-8 opacity-40 uppercase text-[9px] tracking-widest">
+                    <div class="flex flex-col space-y-2"><span>Sommelier Service</span><span>24/7</span></div>
+                    <div class="flex flex-col space-y-2"><span>Acoustic Design</span><span>Ultra-Quiet</span></div>
+                </div>
+            </div>
+            <div class="card-4k">
+                <img src="assets/lounge_car.png" class="w-full h-full object-cover" alt="Lounge Car 4K">
+            </div>
+        </section>
+        <!-- New Macro Detail Section -->
+        <section class="py-40">
+            <div class="card-4k h-[600px] mb-12">
+                <img src="assets/vessel_detail.png" class="w-full h-full object-cover" alt="Vessel Detail 4K">
+            </div>
+            <div class="flex justify-between items-start">
+                <h3 class="text-4xl serif">The Signature of Excellence</h3>
+                <p class="max-w-md opacity-50 text-sm leading-relaxed">
+                    Every Aethera® car is marked with our hand-polished brass emblem, a symbol of a century of mountain heritage and a promise of future silence.
+                </p>
+            </div>
+        </section>
+        <!-- New Gourmet Dining Section -->
+        <section class="py-20 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32 items-center">
+            <div class="card-4k order-2 lg:order-1">
+                <img src="assets/vessel_dining.png" class="w-full h-full object-cover" alt="Gourmet Dining 4K">
+            </div>
+            <div class="space-y-12 order-1 lg:order-2">
+                <span class="text-[10px] uppercase tracking-widest opacity-40">Gastronomy</span>
+                <h2 class="text-5xl md:text-7xl serif">The Moving Banquet</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed">
+                    Our dining cars offer a rotating Michelin-starred curation, served on fine silver and crystal. Experience the height of culinary excellence as the landscapes of the world pass silently by your window.
+                </p>
+                <div class="pt-8 opacity-40 text-[9px] uppercase tracking-[0.5em]">
+                    Curation by Thorne & Co.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal System -->
+    <div id="modal" class="modal" onclick="if(event.target == this) closeCabin()">
+        <div class="modal-content relative">
+            <button class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100" onclick="closeCabin()">×</button>
+            <div id="modal-body" class="grid lg:grid-cols-2 gap-20">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cabinData = {
+            celestial: {
+                title: "The Celestial Suite",
+                desc: "Crafted from reclaimed Ebony and brushed Brass, our master suites feature panoramic glass ceilings, allowing you to sleep under the Milky Way. The interior is curated with hand-stitched leather and Italian marble basins.",
+                specs: ["King Size Organic Bed", "Private Steam Room", "Star-View Roof", "Dedicated Butler Service"],
+                images: ["assets/celestial_suite.png", "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1200"]
+            },
+            obsidian: {
+                title: "The Obsidian Cabin",
+                desc: "A statement in restraint. The Obsidian Cabin uses charred wood and matte-black metals to create a cocoon-like intimacy. Large floor-to-ceiling windows provide a sharp contrast to the dark, sophisticated interior.",
+                specs: ["Queen Size Bed", "Custom Soundscape System", "Heated Dark Stone Floors", "Private Cocktail Station"],
+                images: ["assets/obsidian_cabin.png", "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop"]
+            }
+        };
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            document.body.style.overflow = isHidden ? 'hidden' : 'auto';
+        }
+
+        function openCabin(id) {
+            const data = cabinData[id];
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <div class="space-y-12">
+                    <h2 class="text-7xl serif">${data.title}</h2>
+                    <p class="text-xl opacity-60 leading-relaxed">${data.desc}</p>
+                    <div class="grid grid-cols-2 gap-8 pt-8">
+                        ${data.specs.map(s => `<div class="bg-white/5 p-6 rounded-2xl text-[9px] uppercase tracking-widest opacity-80 border border-white/5">${s}</div>`).join('')}
+                    </div>
+                    <a href="booking.html" class="liquid-glass mt-12">Reserve Exclusive</a>
+                </div>
+                <div class="space-y-8">
+                    <img src="${data.images[0]}" class="rounded-2xl w-full h-[350px] object-cover opacity-90">
+                    <img src="${data.images[1]}" class="rounded-2xl w-full h-[350px] object-cover opacity-90">
+                </div>
+            `;
+            document.getElementById('modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCabin() {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>

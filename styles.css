@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&display=swap');
+
+:root {
+    --bg: #0A0A0A;
+    --white: #FFFFFF;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    /* overflow-x: hidden; removed to avoid breaking sticky positioning */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .serif {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+}
+
+/* Liquid Glass Buttons */
+.liquid-glass {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 1rem 2.5rem;
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 
+        inset 0 0 12px rgba(255, 255, 255, 0.05),
+        0 4px 30px rgba(0, 0, 0, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.liquid-glass::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        115deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.08) 50%, 
+        transparent 100%
+    );
+    transition: left 0.8s ease;
+}
+
+.liquid-glass:hover {
+    transform: scale(1.03);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        inset 0 0 20px rgba(255, 255, 255, 0.1),
+        0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass:hover::before {
+    left: 150%;
+}
+
+/* Hero Scroll Canvas */
+#hero-canvas-container {
+    /* position: fixed; removed to allow sticky/absolute logic in index.html */
+    z-index: 0;
+}
+
+#hero-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(15px);
+    display: none;
+    z-index: 100;
+    overflow-y: auto;
+    padding: 4rem 2rem;
+}
+
+.modal-content {
+    max-width: 1200px;
+    margin: auto;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 32px;
+    padding: 4rem;
+}
+
+/* Animations */
+.fade-up {
+    animation: fadeUp 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* Grid Cards */
+.card-4k {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    aspect-ratio: 16/10;
+}
+
+.card-4k img {
+    transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-4k:hover img {
+    transform: scale(1.05);
+}
+
+/* Mobile Responsive Overrides */
+@media (max-width: 1024px) {
+    .max-w-7xl { padding: 0 2rem; }
+    section { gap: 4rem !important; }
+}
+
+@media (max-width: 768px) {
+    body { font-size: 14px; }
+    
+    .serif { line-height: 1.1; }
+    
+    .liquid-glass {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.7rem;
+    }
+
+    .max-w-7xl {
+        padding: 0 1.5rem;
+    }
+
+    section {
+        padding-top: 5rem !important;
+        padding-bottom: 5rem !important;
+        gap: 3rem !important;
+    }
+
+    .card-4k {
+        aspect-ratio: 4/5;
+    }
+
+    .modal-content {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    #hero-pin-container {
+        height: 600vh !important; /* longer scroll for mobile thumb */
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 3rem !important; }
+    h2 { font-size: 2.5rem !important; }
+    .text-9xl { font-size: 3.5rem !important; }
+    .text-8xl { font-size: 3rem !important; }
+    .text-7xl { font-size: 2.5rem !important; }
+    .text-6xl { font-size: 2.2rem !important; }
+}

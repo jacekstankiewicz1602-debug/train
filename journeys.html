@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journeys | Aethera®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0A0A] text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-10 mix-blend-difference">
+        <a href="index.html" class="text-2xl serif">Aethera®</a>
+        <div class="flex items-center space-x-8">
+            <button onclick="toggleMenu()" class="md:hidden text-[10px] uppercase tracking-[0.3em] opacity-80">Menu</button>
+            <a href="booking.html" class="liquid-glass scale-90 md:scale-100">Join Voyage</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0A0A0A] hidden flex-col items-center justify-center space-y-8 p-12">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-4xl opacity-30 hover:opacity-100">×</button>
+        <div class="flex flex-col items-center space-y-8 text-2xl serif text-white">
+            <a href="index.html" onclick="toggleMenu()">Home</a>
+            <a href="journeys.html" onclick="toggleMenu()">Journeys</a>
+            <a href="the-train.html" onclick="toggleMenu()">The Train</a>
+            <a href="experiences.html" onclick="toggleMenu()">Experiences</a>
+            <a href="journal.html" onclick="toggleMenu()">Journal</a>
+            <a href="about.html" onclick="toggleMenu()">About</a>
+            <a href="booking.html" onclick="toggleMenu()" class="liquid-glass mt-8 border-white/20">Booking</a>
+        </div>
+    </div>
+
+    <header class="h-screen relative flex items-center justify-center pt-20">
+        <img src="assets/mountain_pass.png" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Mountain Pass 4K">
+        <div class="relative z-10 text-center">
+            <h1 class="text-9xl serif mb-6">Infinite Routes</h1>
+            <p class="text-[10px] uppercase tracking-[1.5em] opacity-40">The geography of silence</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-12 py-40 space-y-60">
+        <!-- Route 1 -->
+        <section class="grid lg:grid-cols-2 gap-32 items-center">
+            <div class="space-y-12">
+                <span class="text-[10px] uppercase tracking-widest opacity-40">Europe | 7 Days</span>
+                <h2 class="text-7xl serif">Celestial Alps</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed italic">
+                    "From the frozen roots of the Matterhorn to the crystal basins of St. Moritz, witnessing the raw heart of the Swiss mountains."
+                </p>
+                <div class="grid grid-cols-2 gap-12 border-y border-white/5 py-12 text-sm tracking-wide">
+                    <div>
+                        <p class="opacity-30 uppercase text-[9px] mb-2">Service Level</p>
+                        <p>Ultra-Private (Max 8 Guests)</p>
+                    </div>
+                    <div>
+                        <p class="opacity-30 uppercase text-[9px] mb-2">Dining</p>
+                        <p>Michelin Star (Vertical Curation)</p>
+                    </div>
+                </div>
+                <a href="booking.html" class="liquid-glass">Book This Journey</a>
+            </div>
+            <img src="assets/alpine_peaks.png" class="rounded-3xl shadow-4xl" alt="Alpine Peaks 4K">
+        </section>
+
+        <!-- Route 2 -->
+        <section class="max-w-7xl mx-auto px-8 py-20 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32 items-center">
+            <div class="space-y-12">
+                <span class="text-[10px] uppercase tracking-widest opacity-40">Asia | 14 Days</span>
+                <h2 class="text-7xl serif">The White Spine</h2>
+                <p class="text-xl font-light opacity-60 leading-relaxed italic">
+                    "A spiritual odyssey across the forbidden heights of the Himalayas. Discover hidden monasteries and untouched snowfields."
+                </p>
+                <div class="grid grid-cols-2 gap-12 border-y border-white/5 py-12 text-sm tracking-wide">
+                    <div>
+                        <p class="opacity-30 uppercase text-[9px] mb-2">Service</p>
+                        <p>Total Silence Protocol</p>
+                    </div>
+                    <div>
+                        <p class="opacity-30 uppercase text-[9px] mb-2">Vessel</p>
+                        <p>Zen-Class Observatory</p>
+                    </div>
+                </div>
+                <a href="booking.html" class="liquid-glass">Book This Journey</a>
+            </div>
+            <img src="assets/himalayan_peaks.png" class="rounded-3xl shadow-4xl" alt="Himalayan Peaks 4K">
+        </section>
+    </main>
+
+    <footer class="py-20 border-t border-white/5 opacity-20 text-center text-[8px] uppercase tracking-[1em]">
+        &copy; 2026 AETHERA LUXURY RAIL.
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            document.body.style.overflow = isHidden ? 'hidden' : 'auto';
+        }
+    </script>
+</body>
+</html>
