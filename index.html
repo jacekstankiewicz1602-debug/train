@@ -55,7 +55,7 @@
             <!-- Hero Content -->
             <section class="relative z-10 h-screen flex flex-col items-center justify-center text-center px-4">
                 <div id="hero-text-wrapper" class="transition-all duration-700">
-                    <h1 class="text-5xl md:text-9xl mb-8 leading-[0.9] md:leading-[1] serif">Elevated Journeys<br class="hidden md:block">Through Eternal Peaks</h1>
+                    <h1 class="text-5xl md:text-9xl mb-8 leading-tight md:leading-none serif">Elevated Journeys<br class="hidden md:block">Through Eternal Peaks</h1>
                     <p class="max-w-2xl text-base md:text-lg font-light opacity-60 md:opacity-80 mb-12 px-6">
                         Private luxury trains gliding through snow-capped mountains, ancient forests and golden valleys. Where silence meets splendor.
                     </p>
@@ -67,40 +67,39 @@
 
     <!-- Scroll Content (Now follows the pin) -->
     <main class="relative z-20 bg-[#0A0A0A] rounded-t-[60px] -mt-[100px] shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
-        <!-- Our Story -->
-        <section class="py-60 px-8">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-24 items-center">
-                <div class="md:w-1/2 space-y-12">
-                    <span class="text-[10px] uppercase tracking-[0.5em] opacity-30">Our Legacy</span>
-                    <h2 class="text-6xl md:text-8xl serif leading-tight">A Symphony of<br>Stone and Steel</h2>
-                    <p class="text-xl font-light opacity-60 leading-relaxed">
+        <section class="py-60 px-8 text-center bg-[#0A0A0A]">
+            <div class="max-w-4xl mx-auto space-y-20">
+                <div class="space-y-12">
+                    <span class="text-[10px] uppercase tracking-[0.6em] opacity-30">Our Legacy</span>
+                    <h2 class="text-6xl md:text-8xl serif leading-tight">A Symphony of<br class="hidden md:block">Stone and Steel</h2>
+                    <p class="text-xl md:text-2xl font-light opacity-60 leading-relaxed max-w-2xl mx-auto">
                         Aethera was born from a vision of reconnecting with nature without sacrificing the peak of human luxury. Our meticulously crafted cars are moving sanctuaries, designed to blend into the landscape.
                     </p>
-                    <div class="pt-8 opacity-40">
-                        <div class="flex items-center space-x-6 mb-4">
-                            <span class="serif text-3xl">1924</span>
-                            <div class="h-px w-20 bg-white"></div>
-                            <span class="text-[10px] uppercase tracking-widest">Founded in the Alps</span>
-                        </div>
-                        <div class="flex items-center space-x-6">
-                            <span class="serif text-3xl">2026</span>
-                            <div class="h-px w-20 bg-white"></div>
-                            <span class="text-[10px] uppercase tracking-widest">Reimagined for eternity</span>
-                        </div>
-                    </div>
                 </div>
-                <div class="md:w-1/2">
-                    <img src="assets/history_terrain.png" class="rounded-3xl shadow-4xl hover:scale-[1.02] transition-all duration-1000" alt="Train History 4K">
+                
+                <img src="assets/history_terrain.png" class="rounded-[40px] shadow-4xl hover:scale-[1.01] transition-all duration-1000 w-full aspect-[16/9] object-cover" alt="Train History 4K">
+
+                <div class="flex flex-col md:flex-row justify-center items-center gap-16 md:gap-32 pt-12 opacity-40">
+                    <div class="flex flex-col items-center space-y-4">
+                        <span class="serif text-5xl">1924</span>
+                        <div class="h-px w-20 bg-white/30"></div>
+                        <span class="text-[9px] uppercase tracking-[0.3em]">Founded in the Alps</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-4">
+                        <span class="serif text-5xl">2026</span>
+                        <div class="h-px w-20 bg-white/30"></div>
+                        <span class="text-[9px] uppercase tracking-[0.3em]">Reimagined for eternity</span>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Signature Journeys -->
-        <section class="py-40 px-8">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-8">
-                    <h2 class="text-5xl md:text-7xl serif">Masterpiece Routes</h2>
-                    <a href="journeys.html" class="text-[10px] opacity-40 uppercase tracking-widest hover:opacity-100 transition-opacity">View All Destinations &mdash;</a>
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="flex flex-col items-center mb-24 space-y-8">
+                    <h2 class="text-5xl md:text-8xl serif">Masterpiece Routes</h2>
+                    <div class="h-px w-24 bg-white/10"></div>
+                    <a href="journeys.html" class="text-[10px] opacity-40 uppercase tracking-[0.4em] hover:opacity-100 transition-opacity">Discover All Expeditions</a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div class="group cursor-pointer" onclick="location.href='journeys.html'">
@@ -131,26 +130,29 @@
             </div>
         </section>
 
-        <!-- The Aethera Train (Restored to White for Contrast) -->
-        <section class="py-60 px-8 bg-white text-black rounded-[80px] mt-20">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-32">
+        <section class="py-60 px-8 bg-white text-black rounded-[80px] mt-20 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-32">
                     <span class="text-[10px] uppercase tracking-[1em] opacity-40 mb-8 block">The Vessel</span>
                     <h2 class="text-8xl serif">Engineering for the Soul</h2>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32 items-center">
-                    <img src="assets/celestial_suite.png" class="rounded-3xl shadow-4xl w-full" alt="Interior 4K">
-                    <div class="space-y-12">
-                        <h3 class="text-4xl md:text-5xl serif leading-tight">The Celestial Suite</h3>
-                        <p class="text-lg md:text-xl font-light opacity-70 leading-relaxed">
-                            Crafted from reclaimed Ebony and brushed Brass, our master suites feature panoramic glass ceilings, allowing you to sleep under the Milky Way as the mountains whisper by.
-                        </p>
-                        <ul class="space-y-6 text-[10px] md:text-sm font-medium tracking-wide uppercase opacity-80">
-                            <li class="flex items-center space-x-6"><div class="w-2 h-2 rounded-full bg-black"></div> <span>Private Star-view Terrace</span></li>
-                            <li class="flex items-center space-x-6"><div class="w-2 h-2 rounded-full bg-black"></div> <span>Onboard Sommelier Service</span></li>
-                            <li class="flex items-center space-x-6"><div class="w-2 h-2 rounded-full bg-black"></div> <span>Spa-integrated En-suite</span></li>
+                <div class="space-y-24">
+                    <img src="assets/celestial_suite.png" class="rounded-[40px] shadow-4xl w-full" alt="Interior 4K">
+                    <div class="space-y-16 max-w-3xl mx-auto">
+                        <div class="space-y-8">
+                            <h3 class="text-5xl serif leading-tight">The Celestial Suite</h3>
+                            <p class="text-xl font-light opacity-70 leading-relaxed">
+                                Crafted from reclaimed Ebony and brushed Brass, our master suites feature panoramic glass ceilings, allowing you to sleep under the Milky Way as the mountains whisper by.
+                            </p>
+                        </div>
+                        <ul class="flex flex-wrap justify-center gap-x-12 gap-y-6 text-[10px] font-medium tracking-widest uppercase opacity-80">
+                            <li class="flex items-center space-x-3"><div class="w-1.5 h-1.5 rounded-full bg-black/20"></div> <span>Private Star-view Terrace</span></li>
+                            <li class="flex items-center space-x-3"><div class="w-1.5 h-1.5 rounded-full bg-black/20"></div> <span>Onboard Sommelier</span></li>
+                            <li class="flex items-center space-x-3"><div class="w-1.5 h-1.5 rounded-full bg-black/20"></div> <span>Spa-integrated En-suite</span></li>
                         </ul>
-                        <a href="the-train.html" class="bg-black text-white px-12 py-5 rounded-full inline-block text-[10px] uppercase tracking-widest hover:scale-105 transition-transform text-center w-full md:w-auto">Explore The Vessel</a>
+                        <div class="pt-8">
+                            <a href="the-train.html" class="bg-black text-white px-16 py-6 rounded-full inline-block text-[10px] uppercase tracking-[0.4em] hover:scale-105 transition-transform">Explore The Vessel</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -225,16 +227,27 @@
                 images.push(img);
             }
             
-            images[0].onload = render;
+            // Critical fix: ensure initial render even if images[0] is cached
+            if (images[0].complete) {
+                render();
+            } else {
+                images[0].onload = render;
+            }
+            
             window.addEventListener('scroll', handleScroll);
         }
 
         const render = () => {
             const img = images[state.frame];
             if (img && img.complete) {
-                const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
+                // Sightly scale up (1.1x) to crop watermarks from the corners
+                const baseRatio = Math.max(canvas.width / img.width, canvas.height / img.height);
+                const ratio = baseRatio * 1.1; 
+                
+                // Shift slightly to the left/top if watermark is bottom-right
                 const ox = (canvas.width - img.width * ratio) / 2;
                 const oy = (canvas.height - img.height * ratio) / 2;
+                
                 ctx.clearRect(0,0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, img.width, img.height, ox, oy, img.width * ratio, img.height * ratio);
             }
