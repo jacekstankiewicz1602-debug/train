@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && mkdir -p dist/assets dist/frames && cp -r assets/* dist/assets/ && cp -r frames/* dist/frames/",
     "preview": "vite preview"
   },
   "devDependencies": {
